@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.shaozhengkun123/insurance-actuary-mcp",
+  "description": "《精算制度汇编 5.0》225 份中国保险监管文件（13 个板块）的检索与原文服务。search_rules 按关键词返回最相关的监管文件及要点、关键数字、发文字号与效力状态；get_rule 返回指定编号文件的全文正文。引用条款号、发文字号、比例、日期前必须回金融监管总局官网或中国政府网政策库核对原文（本库为二手排版）。",
+  "status": "active",
+  "repository": {
+    "url": "https://github.com/shaozhengkun123/insurance-actuary-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "websiteUrl": "https://mcp.supersubject.ai/",
+  "icons": [],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.supersubject.ai/mcp",
+      "headers": []
+    }
+  ],
+  "packages": [],
+  "_meta": {
+    "io.github.shaozhengkun123/insurance-actuary-mcp": {
+      "displayName": "精算师 · 保险监管制度知识库",
+      "websiteUrl": "https://mcp.supersubject.ai/",
+      "category": "finance",
+      "tags": ["insurance", "regulation", "china", "actuarial", "监管"],
+      "license": "MIT"
+    }
+  }
+}
