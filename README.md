@@ -52,6 +52,11 @@ claude mcp add --transport http insurance-rules-kb https://mcp.supersubject.ai/m
 
 公网聊天页、智谱 GLM managed agent、MiniMax 技能 / 插件 / MiniApp、本 MCP 端点。
 
+官方 MCP Registry：`ai.supersubject/insurance-rules-kb`
+Glama 收录页：https://glama.ai/mcp/servers/ai.supersubject/insurance-rules-kb
+
+[![AI Actuary MCP connector](https://glama.ai/mcp/connectors/ai.supersubject/insurance-rules-kb/badges/score.svg)](https://glama.ai/mcp/connectors/ai.supersubject/insurance-rules-kb)
+
 ## 引用纪律
 
 本库为**二手排版**（来源站点自述 AI 排版未核对）。引用条款号、发文字号、比例、日期前，
