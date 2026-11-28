@@ -1,11 +1,11 @@
-# AI 精算师 · 保险监管制度 MCP 服务
+# Contivo 精算师 · 保险监管制度 MCP 服务
 
 《精算制度汇编 5.0》225 份中国保险监管文件（13 个板块）的检索与原文服务。
 给任何支持 MCP 的 AI 装上监管知识：一行配置接入。
 
-- **MCP 端点**（Streamable HTTP，无鉴权，只读）：`https://mcp.supersubject.ai/mcp`
-- **接入说明页**：https://mcp.supersubject.ai/
-- **直接问答**：https://mcp.supersubject.ai/chat
+- **MCP 端点**（Streamable HTTP，无鉴权，只读）：`https://contivo-actuary.supersubject.ai/mcp`
+- **接入说明页**：https://contivo-actuary.supersubject.ai/
+- **直接问答**：https://contivo-actuary.supersubject.ai/chat
 - **机器可读元数据**：`/server.json`、`/llms.txt`
 
 ## 接入
@@ -15,8 +15,8 @@ Claude Desktop / Claude Code / Cursor / Kimi Code / OpenCode / Cline（JSON）�
 ```json
 {
   "mcpServers": {
-    "insurance-rules-kb": {
-      "url": "https://mcp.supersubject.ai/mcp"
+    "contivo-actuary": {
+      "url": "https://contivo-actuary.supersubject.ai/mcp"
     }
   }
 }
@@ -25,14 +25,14 @@ Claude Desktop / Claude Code / Cursor / Kimi Code / OpenCode / Cline（JSON）�
 Codex CLI（TOML，`~/.codex/config.toml`）：
 
 ```toml
-[mcp_servers.insurance-rules-kb]
-url = "https://mcp.supersubject.ai/mcp"
+[mcp_servers.contivo-actuary]
+url = "https://contivo-actuary.supersubject.ai/mcp"
 ```
 
 命令行：
 
 ```bash
-claude mcp add --transport http insurance-rules-kb https://mcp.supersubject.ai/mcp
+claude mcp add --transport http contivo-actuary https://contivo-actuary.supersubject.ai/mcp
 ```
 
 平台控制台（智谱 GLM、Kimi、扣子 Coze、Dify、ChatGPT、腾讯 WorkBuddy、阿里百炼等）
@@ -52,10 +52,10 @@ claude mcp add --transport http insurance-rules-kb https://mcp.supersubject.ai/m
 
 公网聊天页、智谱 GLM managed agent、MiniMax 技能 / 插件 / MiniApp、本 MCP 端点。
 
-官方 MCP Registry：`ai.supersubject/insurance-rules-kb`
-Glama 收录页：https://glama.ai/mcp/servers/ai.supersubject/insurance-rules-kb
+官方 MCP Registry：`ai.supersubject/contivo-actuary`
+Glama 收录页：https://glama.ai/mcp/servers/ai.supersubject/contivo-actuary
 
-[![AI Actuary MCP connector](https://glama.ai/mcp/connectors/ai.supersubject/insurance-rules-kb/badges/score.svg)](https://glama.ai/mcp/connectors/ai.supersubject/insurance-rules-kb)
+[![Contivo Actuary MCP connector](https://glama.ai/mcp/connectors/ai.supersubject/contivo-actuary/badges/score.svg)](https://glama.ai/mcp/connectors/ai.supersubject/contivo-actuary)
 
 ## 引用纪律
 

@@ -1,9 +1,9 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
-    "insurance-rules-kb": {
+    "contivo-actuary": {
       "type": "streamable-http",
-      "url": "https://mcp.supersubject.ai/mcp"
+      "url": "https://contivo-actuary.supersubject.ai/mcp"
     }
   }
 }

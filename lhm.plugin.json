@@ -1,11 +1,11 @@
 {
   "author": "shaozhengkun123",
   "authorUrl": "https://github.com/shaozhengkun123",
-  "cloudEndpoint": "https://mcp.supersubject.ai/mcp",
-  "description": "AI 精算师 · 保险监管制度知识库：按关键词检索《精算制度汇编5.0》225 份中国现行保险监管文件，返回要点、关键数字、发文字号与效力状态。",
-  "homepage": "https://mcp.supersubject.ai/",
+  "cloudEndpoint": "https://contivo-actuary.supersubject.ai/mcp",
+  "description": "Contivo 精算师 · 保险监管制度知识库：按关键词检索《精算制度汇编5.0》225 份中国现行保险监管文件，返回要点、关键数字、发文字号与效力状态。",
+  "homepage": "https://contivo-actuary.supersubject.ai/",
   "identifier": "shaozhengkun123-insurance-actuary-mcp",
-  "name": "AI 精算师 · 保险监管制度知识库",
+  "name": "Contivo 精算师 · 保险监管制度知识库",
   "prompts": [],
   "resources": [],
   "tags": [
