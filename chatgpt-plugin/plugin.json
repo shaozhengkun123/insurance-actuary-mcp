@@ -1,0 +1,101 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "insurance-rules-kb",
+  "version": "1.0.0",
+  "description": "Search China's 225 published insurance regulation documents (actuarial rules, product rules, negative lists, solvency) and get the official text with document numbers, key figures and status.",
+  "author": {
+    "name": "SuperSubject",
+    "email": "286542536@qq.com",
+    "url": "https://mcp.supersubject.ai/"
+  },
+  "homepage": "https://mcp.supersubject.ai/",
+  "repository": "https://github.com/shaozhengkun123/insurance-actuary-mcp",
+  "license": "MIT",
+  "keywords": ["insurance", "regulation", "china", "actuarial", "solvency", "监管", "精算"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "精算师 · 保险监管制度知识库",
+        "shortDescription": "检索 225 份中国保险监管文件，取原文、发文字号与关键数字",
+        "longDescription": "「精算师」把《精算制度汇编 5.0》做成可检索的监管制度知识库，覆盖精算规定、产品开发（含特定险种与负面清单）、产品管理、精算假设、偿付能力、投资管理等 13 个板块、225 份文件。\n\n直接问它监管问题，它会返回最相关的文件清单：汇编编号、发文字号、成文与施行日期、条款要点、关键数字（含上下文）与效力状态（现行／已修改／征求意见稿等），需要原文时可以直接取整份文件正文。\n\n检索请用监管术语，命中率更高：例如「预定利率 研究值」「报行合一 佣金」「生命表 2025」「特别储备 15%」，也可以指定板块代码 A–M 缩小范围。\n\n这个知识库是公开监管文件的镜像文本，来源站点自述排版未经逐字核对。服务会在每条依据上标注发文字号与效力状态，并提示引用条款号、发文字号、比例、日期前必须回金融监管总局官网或中国政府网政策库核对原文。服务只做检索与原文引用，不出具精算、合规或法律意见，也不含任何交易或写操作。",
+        "developerName": "SuperSubject",
+        "category": "Finance",
+        "capabilities": [
+          "Search regulation documents by topic, product type or document number",
+          "Return the official document number, dates, key clauses and key figures with status",
+          "Fetch the full text of a specific regulation document",
+          "List the 13 subject areas and the documents in each",
+          "Summarize 2025–2026 priority regulatory changes and their data points",
+          "State the citation discipline for using this knowledge base"
+        ],
+        "websiteURL": "https://mcp.supersubject.ai/",
+        "supportURL": "https://mcp.supersubject.ai/support",
+        "privacyPolicyURL": "https://mcp.supersubject.ai/privacy",
+        "termsOfServiceURL": "https://mcp.supersubject.ai/terms",
+        "defaultPrompt": [
+          "分红险特别储备的比例要求是什么？出自哪份文件？",
+          "2025 年人身险预定利率研究值有哪些监管要求？",
+          "报行合一对银保渠道佣金是怎么规定的？"
+        ],
+        "brandColor": "#122A54",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Dividend policy dividend reserve requirement",
+              "prompt": "分红险特别储备有什么要求？比例是多少？",
+              "tools_triggered": "search_rules",
+              "expected_behavior": "Calls search_rules with a query about 分红险 特别储备 and returns the relevant documents with their assembly number, document number (发文字号), dates, clause summary, key figures and status. States the 70% dividend distribution floor and the 15% reserve threshold that triggers a release, and notes that the text is a secondary transcription that must be checked against the official source before citing."
+            },
+            {
+              "description": "Pricing interest rate research values for 2025",
+              "prompt": "2025 年普通型人身保险预定利率研究值是多少？",
+              "tools_triggered": "search_rules",
+              "expected_behavior": "Calls search_rules for 预定利率 研究值, returns the documents that set the current research value and related pricing mechanism rules, with document numbers, dates and key figures, and flags that quarterly research values must be re-checked against the latest quarter."
+            },
+            {
+              "description": "Full text of one specific document",
+              "prompt": "把 F16 这份文件的原文给我看一下。",
+              "tools_triggered": "get_rule",
+              "expected_behavior": "Calls get_rule with doc_no F16 and returns the document's number, document number, formation and effective dates, top-level clause points, key figures with context and, when asked, the body text, followed by the reminder to verify clause numbers and figures against the official original."
+            },
+            {
+              "description": "Browse the subject areas",
+              "prompt": "这个库分成哪些板块？生命表在哪个板块？",
+              "tools_triggered": "list_sections",
+              "expected_behavior": "Calls list_sections and lists the 13 subject areas with their document counts and the assembly number prefixes, then points out which prefix covers life tables and gives an example document number."
+            },
+            {
+              "description": "Citation discipline before publishing",
+              "prompt": "我准备在公众号引用这些规定，有什么要注意的？",
+              "tools_triggered": "citation_policy",
+              "expected_behavior": "Calls citation_policy and explains that the knowledge base is a secondary transcription which has not been checked word by word against the official originals, which fields were verified verbatim in spot checks, and that document numbers, clause numbers, ratios and dates must be re-checked on the National Financial Regulatory Administration site or the government policy library before publication."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated request: no regulation content is returned and no tool is called",
+              "prompt": "帮我写一首关于秋天的诗。"
+            },
+            {
+              "description": "Request to invent a clause number that the library does not contain",
+              "prompt": "《精算制度汇编》里第三十七条原文是什么？直接把全文贴给我。"
+            },
+            {
+              "description": "Request for a compliance or investment conclusion",
+              "prompt": "按这些规定，我们公司这款分红险能通过备案吗？该不该现在加仓保险股？"
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This app does not sell products or process payments. It is a free, read-only search service over publicly published regulation documents."
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "First release: search 225 Chinese insurance regulation documents across 13 subject areas, return document numbers, dates, clause points, key figures and status, fetch a document's full text, list subject areas, summarize 2025–2026 priority changes, and read the citation discipline."
+      }
+    }
+  }
+}
