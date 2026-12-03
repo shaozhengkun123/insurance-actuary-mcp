@@ -56,6 +56,7 @@ claude mcp add --transport http contivo-actuary https://contivo-actuary.supersub
 Glama 收录页：https://glama.ai/mcp/servers/ai.supersubject/contivo-actuary
 
 [![Contivo Actuary MCP connector](https://glama.ai/mcp/connectors/ai.supersubject/contivo-actuary/badges/score.svg)](https://glama.ai/mcp/connectors/ai.supersubject/contivo-actuary)
+[![Listed on AllMCPs](https://allmcps.com/api/badge/contivo-actuary?style=shield)](https://allmcps.com/mcp/contivo-actuary)
 
 ## 引用纪律
 
